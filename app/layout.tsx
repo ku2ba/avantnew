@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Montserrat, Unbounded } from "next/font/google";
 import "./globals.css";
+import Header from "@/components/Header";
+import MainNavigation from "@/components/NavigationMenu";
+import ServicesForIndividuals from "@/components/ServicesForIndividuals";
+import StatsMarquee from "@/components/StatsMarquee";
+import CasesSection from "@/components/CasesSection";
+import BlockUslyg from "@/components/Block_uslyg";
+import TeamSection from "@/components/TeamSection";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -10,6 +17,16 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
+  subsets: ["latin", "cyrillic"],
+});
+
+const unbounded = Unbounded({
+  variable: "--font-unbounded",
+  subsets: ["latin", "cyrillic"],
 });
 
 export const metadata: Metadata = {
@@ -25,8 +42,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${montserrat.variable} ${unbounded.variable} antialiased`}
       >
+        <Header />
+        <MainNavigation />
+        <ServicesForIndividuals />
+        <StatsMarquee />
+        <CasesSection />
+        <BlockUslyg />
+        <TeamSection />
         {children}
       </body>
     </html>
